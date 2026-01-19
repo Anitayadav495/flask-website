@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>BookHive</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for icons (optional) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity=""
+        crossorigin="anonymous" />
+
+    <link rel="stylesheet" href="static/style.css" />
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="logo">BOOK<span>HIVE</span></div>
+
+        <nav class="navlinks">
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/books">Books</a></li>
+                <li><a href="/author">Authors</a></li>
+                <li><a href="/about">About</a></li>
+            </ul>
+        </nav>
+
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+        <p>© 2025 BOOKHIVE. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

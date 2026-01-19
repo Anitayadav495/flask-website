@@ -1,0 +1,36 @@
+{% extends 'layout.html' %}
+{% block content %}
+
+<section class="hero result-hero">
+    <div class="hero-text">
+        <h1>Search Results for <span>{{ query }}</span></h1>
+        <p>Explore your favorite books and authors below.</p>
+    </div>
+</section>
+
+<a class="back" href="/">← New search</a>
+{% if books %}
+<div class="results-container">
+    {% for book in books %}
+    <div class="book-card">
+        <img src="{{ book.thumbnail or '/static/default-book.jpg' }}" alt="Book Cover" />
+        <div class="book-info">
+            <h3>{{ book.title }}</h3>
+            <p><strong>Author:</strong> {{ book.authors }}</p>
+            <p><strong>Publisher:</strong> {{ book.Publisher }}</p>
+            <p><strong>Rating:</strong> {{ book.avgRating or 'N/A' }}</p>
+            <p><strong>ISBN:</strong> {{ book.isbn or 'N/A' }}</p>
+            {% if book.price %}
+            <p><strong>price:</strong> {{ book.price }}</p>
+            {% endif %}
+            <a href="{{ book.infoLink }}" target="_blank">More Info</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="no-results">
+    <p>No books found. Try searching for a different title or author.</p>
+</div>
+{% endif %}
+{% endblock %}

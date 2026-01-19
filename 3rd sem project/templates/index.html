@@ -1,0 +1,54 @@
+{% extends 'layout.html' %}
+{% block content %}
+<!-- HERO -->
+<section class="hero home-hero">
+    <div class="hero-text">
+        <h1 class="hero-title">The more that you read, the more things you'll know.</h1>
+        <p class="hero-sub">The more that you learn, the more places you'll go.</p>
+    </div>
+</section>
+<div style="height: 1px; background-color: #010748;"></div>
+
+<p class="subtitle">
+    Search books by <strong>title</strong>, <strong>author</strong>, or <strong>ISBN</strong>.
+</p>
+
+{% if error %}
+<div class="error">{{ error }}</div>
+{% endif %}
+
+<form action="/result" method="POST" class="search-box">
+    <input type="text" name="query" placeholder="e.g. The Hobbit, J.K. Rowling, 9780261102217" required />
+    <button type="submit">Search</button>
+</form>
+<!-- CATEGORIES -->
+<section class="genres">
+    <h2>Popular Genres</h2>
+    <div class="genre-grid">
+        {% set genre_images = {
+        "Romance": "https://sp.yimg.com/ib/th/id/OIP._rd5lOKi4zX4v1fFmPi62wHaE7?pid=Api&w=148&h=148&c=7&dpr=2&rs=1",
+        "Thriller": "https://moviesandmania.com/wp-content/uploads/2022/09/American-Murderer-movie-film-true-crime-thriller-2022-Tom-Pelphrey-poster-1.jpg",
+        "Mystery": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/i/8f92c4c3-bec7-440e-b469-64644f3a8e1c/deudgwa-830afd4e-737f-460a-a785-a8e48e4baa58.jpg/v1/fill/w_1192,h_670,q_70,strp/mystery_theme_remastered__update__by_qbaquest_deudgwa-pre.jpg",
+        "Action": "https://static1.moviewebimages.com/wordpress/wp-content/uploads/2023/07/the-20-best-fantasy-movies-of-all-time.jpg",
+        "Fantasy": "https://static1.moviewebimages.com/wordpress/wp-content/uploads/2023/07/20-best-fantasy-adventure-movies-of-all-time.jpg",
+        "Horror": "https://cinemasmachar.com/wp-content/uploads/2024/11/Top-10-Scariest-Hollywood-Horror-Movies-of-All-Time.jpg",
+        "Historical": "https://public-files.gumroad.com/497n4at9r5lgzncis5dty2nb9h8r",
+        "Fiction": "https://writingtipsoasis.com/wp-content/uploads/2022/10/science-fiction-and-fantasy-writing-groups.jpg",
+        "Science": "https://img.freepik.com/premium-photo/illustration-open-book-with-science-elements-white-background_968529-166533.jpg?w=2000",
+        "Drama": "https://images.twinkl.co.uk/tw1n/image/private/t_630_eco/image_repo/f3/15/t-e-1729159834-drama-book-cover_ver_1.jpg"
+        } %}
+
+        {% for genre, image in genre_images.items() %}
+        <form action="/genre" method="POST" class="genre-card">
+            <input type="hidden" name="genre" value="{{ genre }}">
+            <button type="submit">
+                <div class="genre-img">
+                    <img src="{{ image }}" alt="{{ genre }}">
+                </div>
+                <h3>{{ genre }}</h3>
+            </button>
+        </form>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
